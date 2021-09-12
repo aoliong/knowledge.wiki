@@ -29,8 +29,37 @@ Big Three中的析构函数讲完后，还有copy ctor和copy assigment operator
 
 # C++新标准
 
-## variadic Templates
+## 语言
 
-不定长参数。可以很方便地实现递归，要注意结束条件。这个`原子弹`真的太强了，特别是第三个例子中的`tuple`的实现，真是意想不到。
+### Header files
+
+- 新式的不再带`.h`，并且开头加了一个`c`，如`#include <cstdio>`
+- 旧式的依然有效，如：`#include <stdio.h>`
+
+### 确认C++的版本
+
+`cout<<__cplusplus<<endl;`， 当输出是201103时，才是支持C++2.0的编译器。
+
+### variadic Templates
+
+可变长参数，参数个数可变，并且参数类型也是可变的。
+
+```c++
+void print() {}
+
+template <typename T, typename... Types>
+void print(const T& firstArg, const Types&... args) {
+    cout<<firstArg<<endl;
+    print(args...);
+}
+```
+
+可以很方便地实现递归，要注意结束条件，结束条件可以是只有一个参数，或者没有参数。另一个再加实用的例子是`hash_val`，详细见课程视频。
+
+这个`原子弹`真的太强了，特别是第三个例子中的`tuple`的递归继承，真是意想不到。
 
 - 第二个hash的例子中，为什么结束条件是包含一个参数的呢？而在第一个print的例子中，结束条件是空的。这里不同的结束条件，编译器是怎样处理的？
+
+编译器是找到最符合条件的函数去执行。
+
+## 标准库
