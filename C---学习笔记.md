@@ -62,4 +62,24 @@ void print(const T& firstArg, const Types&... args) {
 
 编译器是找到最符合条件的函数去执行。
 
-## 标准库
+## STL标准库与泛型编程
+
+### STL体系结构基础介绍
+
+介绍了STL中的6大部件：容器、分配器、适匹器、仿函数、迭代器、算法。并展示了一段很小的很简单的代码，使用到了这6个部件，简单地说明了不同部件的用法。
+
+### 容器之分类与各种测试（一）
+
+详细介绍了各种容器，大致可以分为两类：
+
+- 序列容器（Sequence Containers）
+   - Array：定长、连续空间
+   - Vector：可从尾部扩展，连续空间
+   - Dequeue：可从两端扩展，连续空间
+   - List：双向链表
+   - ForwardList：单向链表
+- 关联容器（Associative Containers）
+    - Set：每个节点只有一个值
+    - Map：每个节点由key-value构成
+    - Unordered Set：用Hash Table实现
+    - Unordered Map
